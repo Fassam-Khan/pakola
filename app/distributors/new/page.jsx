@@ -13,7 +13,7 @@ const FIELDS = [
     { name: "phone", label: "Phone (optional)", hint: "03001234567" },
     { name: "area", label: "Area (optional)" },
     { name: "address", label: "Address (optional)" },
-        { name: "partyCode", label: "Party Code" },
+    { name: "partyCode", label: "Party Code" },
 
 ];
 
@@ -43,9 +43,10 @@ export default function AddDistributorPage() {
 
         setDistributorData(data);
         // send this "data" object to your MongoDB API
+        console.log(data)
 
         try {
-            const res = await axios.put("/api/distributors", data)
+            const res = await axios.post("/api/distributors", data)
             if (res.status == 201) {
                 toast.success("Added Successfully")
                 setForm(EMPTY);
