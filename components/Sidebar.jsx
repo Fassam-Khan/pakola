@@ -43,6 +43,15 @@ const MENU = [
 
     ],
   },
+    {
+    label: "Distributors", icon: <BadgeOutlined />,
+    children: [
+      { label: "All Distributors", path: "/distributors" },
+      { label: "Add Distributor", path: "/distributors/new" },
+
+
+    ],
+  },
   { label: "Approvals", path: "/approvals", icon: <FactCheckOutlined /> },
   { label: "Visitors", path: "/visitors", icon: <PeopleAltOutlined /> },
   { label: "Reports", path: "/reports", icon: <AssessmentOutlined /> },

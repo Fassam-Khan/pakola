@@ -13,3 +13,14 @@ export async function POST(request) {
     return Response.json({ message: "Could not save party" }, { status: 400 });
   }
 }
+
+export async function GET() {
+  try {
+    await connectDB();
+    const parties = await Distributor.find().sort({ createdAt: -1 }).lean();
+    return Response.json(parties);
+  } catch (error) {
+    console.error(error);
+    return Response.json({ message: "Could not load distributors" }, { status: 500 });
+  }
+}
